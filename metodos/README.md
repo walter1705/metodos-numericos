@@ -75,6 +75,13 @@ El informe se organiza de manera secuencial, partiendo desde el análisis de fun
 - Cálculo numérico aplicado: integración de curvas y solución de EDOs.
 - Conclusiones: síntesis de hallazgos y recomendaciones técnicas.
 
+## Ejecución rápida
+
+1. Abrir MATLAB/Octave en la carpeta del proyecto.  
+2. Ejecutar `main` para ver el menú.  
+3. Opción 6 abre una GUI simple para ingresar parámetros y correr Taylor, Bisección o Newton-Raphson con tus datos.  
+4. Opción 7 ejecuta el ejemplo aplicado de decaimiento de contaminante con tablas y gráficas.
+
 ## 2. Objetivos
 
 ### Objetivo general
@@ -92,37 +99,38 @@ Desarrollar e implementar algoritmos computacionales basados en métodos numéri
 
 ### 3.1 Descripción del problema
 
-_Pendiente de desarrollo._
+Las Series de Taylor permiten aproximar funciones complejas con polinomios, especialmente cuando evaluar la función exacta es costoso o poco práctico. Muchos procesos reales tienen una tasa de cambio proporcional a su valor actual (medicina, química, ambiente). Caso de interés social: disminución de contaminante en un tanque de agua con modelo \( \frac{dC}{dt} = -k C \) y solución \( C(t) = C_0 e^{-k t} \). Con \(C_0 = 100\) mg/L y \(k = 0.4\ \text{h}^{-1}\), se aproxima en \(0 \le t \le 5\) h para analizar el error al truncar la serie en distintos órdenes.
 
 ### 3.2 Implementación del método numérico
 
-_Pendiente de desarrollo._
+- General: `src/taylor/taylor.m` calcula \(e^x\) sumando términos \(x^n/n!\), reporta aproximación, error y gráfica de convergencia. Ejecutable desde `main` (opción 1) o llamando `taylor`.
+- Caso contaminante: `src/taylor/taylor_contaminante.m` usa la serie de Maclaurin de \(e^{-0.4 t}\) y truncamientos \(N = [1,2,4,6,8]\). Grafica \(C(t)\) exacta y aproximaciones, muestra tabla de errores en \(t = 0.5,1,2,3,4,5\) y error absoluto en escala semilog. Ejecutable desde `main` (opción 7) o llamando `taylor_contaminante`.
 
 ### 3.3 Validación del resultado
 
-_Pendiente de desarrollo._
+Se compara cada polinomio con la solución exacta: \(e^x\) para el caso general y \(C(t) = 100 e^{-0.4 t}\) para el contaminante. Se reportan tablas de error absoluto en puntos específicos y gráficas de error en escala semilog para visualizar el truncamiento.
 
 ### 3.4 Análisis y conclusiones
 
-_Pendiente de desarrollo._
+Los polinomios de orden bajo son precisos solo cerca del punto de expansión. Al aumentar el orden (N=6,8) la aproximación sigue la solución exacta en un intervalo más amplio, confirmando la naturaleza local de la serie de Taylor y su utilidad práctica para estimar tiempos de depuración en el ejemplo ambiental.
 
 ## 4. Métodos de Búsqueda de Raíces de Ecuaciones
 
 ### 4.1 Descripción del problema
 
-_Pendiente de desarrollo._
+Localizar raíces reales de funciones continuas. Se emplea el caso \(f(x) = x^2 - 4\), cuya raíz positiva es \(x = 2\).
 
 ### 4.2 Implementación del método numérico
 
-_Pendiente de desarrollo._
+`src/raices/biseccion.m` aplica el método de intervalos con cambio de signo en \([0, 3]\) hasta cumplir la tolerancia. `src/raices/newton_raphson.m` usa la derivada \(2x\) y actualiza \(x_{n+1} = x_n - f(x_n)/f'(x_n)\). Ambos pueden correrse desde `main` (opciones 2 y 3, o la opción 5 para verlos seguidos).
 
 ### 4.3 Validación del resultado
 
-_Pendiente de desarrollo._
+Cada script reporta la raíz aproximada, el valor de \(f(\text{raíz})\) y las iteraciones. El resultado coincide con la solución analítica \(x = 2\) y cumple la tolerancia establecida.
 
 ### 4.4 Análisis y conclusiones
 
-_Pendiente de desarrollo._
+Bisección es más lenta pero garantiza convergencia si existe cambio de signo. Newton-Raphson converge en pocas iteraciones cuando la semilla es razonable y la derivada está disponible; en el ejemplo es más rápido, aunque depende de una buena elección de \(x_0\).
 
 ## 5. Análisis de Regresión para Modelado Predictivo
 
